@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventarios Cloud — Diseño Frontend (Materialize CSS)</title>
+  <!-- Material Icons & Materialize CSS -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación superior -->
+  <header>
+    <nav class="nav-institucional">
+      <div class="nav-wrapper container">
+        <a href="#!" class="brand-logo" data-vista="resumen">
+          <i class="material-icons left">inventory_2</i>Inventarios Cloud
+        </a>
+        <a href="#" data-target="mobile-nav" class="sidenav-trigger">
+          <i class="material-icons">menu</i>
+        </a>
+        <ul class="right hide-on-med-and-down">
+          <li class="nav-item active"><a href="#!" data-vista="resumen">Resumen</a></li>
+          <li class="nav-item"><a href="#!" data-vista="productos">Productos</a></li>
+          <li class="nav-item"><a href="#!" data-vista="movimientos">Movimientos</a></li>
+          <li class="nav-item"><a href="#!" data-vista="reportes">Reportes</a></li>
+          <li class="nav-item solo-admin"><a href="#!" data-vista="admin">Usuarios y Respaldos</a></li>
+          <li><a href="#modal-login" class="modal-trigger"><span id="badge-rol-activo" class="badge-rol">Administrador</span></a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Menú lateral responsivo para móviles -->
+    <ul class="sidenav" id="mobile-nav">
+      <li>
+        <div class="user-view blue-grey darken-4">
+          <span class="white-text name">Sistema Inventarios Cloud</span>
+          <span class="white-text email">Bodega Única — v1.0</span>
+        </div>
+      </li>
+      <li><a href="#!" data-vista="resumen"><i class="material-icons">dashboard</i>Resumen y Alertas</a></li>
+      <li><a href="#!" data-vista="productos"><i class="material-icons">category</i>Productos</a></li>
+      <li><a href="#!" data-vista="movimientos"><i class="material-icons">swap_horiz</i>Movimientos</a></li>
+      <li><a href="#!" data-vista="reportes"><i class="material-icons">assessment</i>Reportes</a></li>
+      <li class="solo-admin"><a href="#!" data-vista="admin"><i class="material-icons">admin_panel_settings</i>Usuarios y Respaldos</a></li>
+      <li><div class="divider"></div></li>
+      <li><a href="#modal-login" class="modal-trigger"><i class="material-icons">login</i>Iniciar Sesión (RF-01)</a></li>
+    </ul>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container">
+    <!-- Selector de rol demostrativo para validar usabilidad por perfil -->
+    <div class="row valign-wrapper" style="margin-bottom: 10px;">
+      <div class="col s12 m8">
+        <p class="grey-text text-darken-2" style="margin: 0;">
+          <strong>Prototipo Base Materialize CSS (GA6-220501123-AA3-EV01)</strong> — Bodega Única
+        </p>
+      </div>
+      <div class="input-field col s12 m4" style="margin: 0;">
+        <select id="selector-rol-demo">
+          <option value="Administrador" selected>Vista: Administrador</option>
+          <option value="Auxiliar de Bodega">Vista: Auxiliar de Bodega</option>
+        </select>
+        <label>Simular Rol Estático (RF-02)</label>
+      </div>
+    </div>
+
+    <!-- VISTA 1: RESUMEN Y ALERTAS (RF-05) -->
+    <section id="vista-resumen" class="vista-seccion">
+      <div class="row">
+        <div class="col s12 m4">
+          <div class="card kpi-card">
+            <div class="card-content">
+              <span class="grey-text">Productos Activos (RF-03)</span>
+              <div class="kpi-valor">4</div>
+              <small>Catálogo en bodega única</small>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m4">
+          <div class="card kpi-card">
+            <div class="card-content">
+              <span class="grey-text">Unidades Totales</span>
+              <div class="kpi-valor">54</div>
+              <small>Stock consolidado</small>
+            </div>
+          </div>
+        </div>
+        <div class="col s12 m4">
+          <div class="card kpi-card alerta">
+            <div class="card-content">
+              <span class="grey-text">Alertas de Stock Bajo (RF-05)</span>
+              <div class="kpi-valor">1</div>
+              <small>Requiere reposición</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title"><i class="material-icons left amber-text text-darken-2">warning</i>Alertas Activas de Inventario (RF-05)</span>
+          <table class="striped responsive-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock Actual</th>
+                <th>Stock Mínimo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PROD-002</td>
+                <td>Mouse Inalámbrico</td>
+                <td>Periféricos</td>
+                <td>3</td>
+                <td>5</td>
+                <td><span class="chip-estado chip-bajo">Stock Bajo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: PRODUCTOS E IMAGEN <= 2 MB (RF-03 / RF-08) -->
+    <section id="vista-productos" class="vista-seccion vista-oculta">
+      <div class="row">
+        <div class="col s12 l5">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Registrar Producto (RF-03)</span>
+              <form class="form-demo">
+                <div class="input-field">
+                  <input id="prod-codigo" type="text" required placeholder="Ej: PROD-101">
+                  <label for="prod-codigo" class="active">Código</label>
+                </div>
+                <div class="input-field">
+                  <input id="prod-nombre" type="text" required placeholder="Ej: Teclado Mecánico USB">
+                  <label for="prod-nombre" class="active">Nombre</label>
+                </div>
+                <div class="input-field">
+                  <input id="prod-categoria" type="text" value="Periféricos">
+                  <label for="prod-categoria" class="active">Categoría</label>
+                </div>
+                <div class="row">
+                  <div class="input-field col s6">
+                    <input id="prod-stock" type="number" min="0" value="10">
+                    <label for="prod-stock" class="active">Stock Inicial</label>
+                  </div>
+                  <div class="input-field col s6">
+                    <input id="prod-minimo" type="number" min="0" value="5">
+                    <label for="prod-minimo" class="active">Stock Mínimo</label>
+                  </div>
+                </div>
+                <div class="file-field input-field">
+                  <div class="btn blue darken-2">
+                    <span>Imagen</span>
+                    <input type="file" accept=".jpg,.jpeg,.png,.webp">
+                  </div>
+                  <div class="file-path-wrapper">
+                    <input class="file-path validate" type="text" placeholder="JPG, PNG o WebP (máx. 2 MB - RF-08)">
+                  </div>
+                </div>
+                <button class="btn waves-effect waves-light blue darken-3" type="submit">
+                  <i class="material-icons left">save</i>Guardar Producto
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 l7">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Catálogo de Productos</span>
+              <table class="highlight responsive-table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Stock</th>
+                    <th>Mínimo</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PROD-001</td>
+                    <td>Teclado Mecánico USB</td>
+                    <td>15</td>
+                    <td>5</td>
+                    <td><span class="chip-estado chip-ok">Normal</span></td>
+                  </tr>
+                  <tr>
+                    <td>PROD-002</td>
+                    <td>Mouse Inalámbrico</td>
+                    <td>3</td>
+                    <td>5</td>
+                    <td><span class="chip-estado chip-bajo">Bajo</span></td>
+                  </tr>
+                  <tr>
+                    <td>PROD-003</td>
+                    <td>Resma Papel Carta</td>
+                    <td>20</td>
+                    <td>8</td>
+                    <td><span class="chip-estado chip-ok">Normal</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: MOVIMIENTOS DE INVENTARIO (RF-04) -->
+    <section id="vista-movimientos" class="vista-seccion vista-oculta">
+      <div class="row">
+        <div class="col s12 m5">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Registrar Movimiento (RF-04)</span>
+              <form class="form-demo">
+                <div class="input-field">
+                  <select required>
+                    <option value="1">PROD-001 — Teclado Mecánico USB</option>
+                    <option value="2">PROD-002 — Mouse Inalámbrico</option>
+                    <option value="3">PROD-003 — Resma Papel Carta</option>
+                  </select>
+                  <label>Producto</label>
+                </div>
+                <div class="input-field">
+                  <select required>
+                    <option value="ENTRADA">ENTRADA (Ingreso a bodega)</option>
+                    <option value="SALIDA">SALIDA (Despacho / Uso)</option>
+                  </select>
+                  <label>Tipo de Movimiento</label>
+                </div>
+                <div class="input-field">
+                  <input id="mov-cantidad" type="number" min="1" value="5" required>
+                  <label for="mov-cantidad" class="active">Cantidad</label>
+                </div>
+                <div class="input-field">
+                  <input id="mov-obs" type="text" placeholder="Ej: Reposición semanal">
+                  <label for="mov-obs" class="active">Observación</label>
+                </div>
+                <button class="btn waves-effect waves-light teal darken-2" type="submit">
+                  <i class="material-icons left">sync_alt</i>Registrar Movimiento
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m7">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Historial Reciente de Movimientos</span>
+              <table class="striped responsive-table">
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Tipo</th>
+                    <th>Cantidad</th>
+                    <th>Responsable</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>09/12/2026</td>
+                    <td>Mouse Inalámbrico</td>
+                    <td>ENTRADA</td>
+                    <td>5</td>
+                    <td>Julián Zamudio</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: REPORTES (RF-06) -->
+    <section id="vista-reportes" class="vista-seccion vista-oculta">
+      <div class="card">
+        <div class="card-content">
+          <span class="card-title"><i class="material-icons left">assessment</i>Reportes de Inventario (RF-06)</span>
+          <p>Resumen consolidado de existencias en bodega única, productos bajo stock mínimo y movimientos registrados.</p>
+          <div class="section">
+            <a href="#!" class="btn blue darken-2 waves-effect waves-light" onclick="M.toast({html: 'Reporte listo para consultar en GA6-AA4'})">
+              <i class="material-icons left">refresh</i>Actualizar Reporte
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: USUARIOS Y RESPALDOS (RF-02 / RF-09 - SOLO ADMINISTRADOR) -->
+    <section id="vista-admin" class="vista-seccion vista-oculta solo-admin">
+      <div class="row">
+        <div class="col s12 m6">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Gestión de Usuarios y Roles (RF-02)</span>
+              <table class="striped">
+                <thead>
+                  <tr><th>Nombre</th><th>Correo</th><th>Rol</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Julián Zamudio</td><td>admin@inventario.com</td><td>Administrador</td></tr>
+                  <tr><td>Auxiliar Bodega</td><td>auxiliar@inventario.com</td><td>Auxiliar de Bodega</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6">
+          <div class="card">
+            <div class="card-content">
+              <span class="card-title">Respaldos de Información (RF-09)</span>
+              <p>Exportación manual bajo demanda en formato JSON y respaldo automático semanal (domingos 02:00 a. m.).</p>
+              <div class="section">
+                <a href="#!" class="btn green darken-2 waves-effect" onclick="M.toast({html: 'Exportación JSON disponible en GA6-AA4'})">
+                  <i class="material-icons left">cloud_download</i>Exportar JSON
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Inicio de Sesión (RF-01) -->
+  <div id="modal-login" class="modal">
+    <div class="modal-content">
+      <h5>Iniciar Sesión (RF-01)</h5>
+      <form class="form-demo">
+        <div class="input-field">
+          <input id="login-email" type="email" value="admin@inventario.com" required>
+          <label for="login-email" class="active">Correo electrónico</label>
+        </div>
+        <div class="input-field">
+          <input id="login-pass" type="password" value="Admin123*" required>
+          <label for="login-pass" class="active">Contraseña</label>
+        </div>
+        <button class="btn blue darken-3 waves-effect waves-light" type="submit">Ingresar</button>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect btn-flat">Cerrar</a>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="page-footer footer-institucional">
+    <div class="container center-align">
+      <span class="white-text">Sistema de Gestión y Control de Inventarios Cloud — SENA Ficha 3466384</span>
+    </div>
+  </footer>
+
+  <!-- Materialize JS y lógica de navegación -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/ui-demo.js"></script>
+</body>
+</html>
