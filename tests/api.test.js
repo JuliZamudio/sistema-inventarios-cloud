@@ -1,4 +1,4 @@
-const test = require('node:test');
+﻿const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const app = require('../src/app');
@@ -60,7 +60,7 @@ test('Flujo completo API RESTful GA6 (Health, Auth, Productos, Movimientos, Aler
       method: 'POST',
       token: adminToken,
       body: {
-        codigo: 'PROD-TEST-99',
+        codigo: `PROD-TEST-${Date.now()}`,
         nombre: 'Monitor 24 pulgadas',
         categoria: 'Pantallas',
         stock_actual: 4,
