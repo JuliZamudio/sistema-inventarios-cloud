@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/productos"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "codigo": "PROD-100",
+      "nombre": "Escáner Código de Barras",
+      "descripcion": "Lector USB para bodega",
+      "categoria": "Periféricos",
+      "stock_actual": 6,
+      "stock_minimo": 3
+    }
+order: 6000

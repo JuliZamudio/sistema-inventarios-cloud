@@ -1,0 +1,14 @@
+$kind: http-request
+name: 6. Productos - Subir imagen (<= 2 MB)
+url: "{{baseUrl}}/api/v1/productos/1/imagen"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+body:
+  type: formdata
+  content:
+    - type: file
+      key: imagen
+      src:
+        - ""
+order: 7000

@@ -1,19 +1,24 @@
 {
   "name": "sistema-inventarios-cloud",
-  "version": "1.0.0",
-  "description": "Sistema web de gestión y control de inventarios con almacenamiento y servicios en la nube para pequeñas empresas (SENA Ficha 3466384)",
+  "version": "1.1.0",
+  "description": "API RESTful JSON para el Sistema web de gestión y control de inventarios en la nube (SENA Ficha 3466384 - GA6)",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test tests/*.test.js",
-    "lint": "node --check src/app.js && node --check src/server.js && node --check tests/api.test.js"
+    "lint": "node --check src/app.js && node --check src/server.js && node --check src/config/supabase.js && node --check src/middlewares/auth.js && node --check src/services/dataService.js && node --check tests/api.test.js"
   },
   "author": "Julián Camilo Zamudio López",
   "license": "MIT",
   "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "helmet": "^8.0.0"
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
   }
 }

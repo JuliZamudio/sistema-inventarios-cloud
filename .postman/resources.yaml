@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 7c58178b-dcab-4113-84e9-9fccc25463b3
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Sistema Inventarios Cloud - GA6 API REST: f863a992-e6c4-4075-a7f0-aa0e45e326a9
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,5 @@
+$kind: collection
+description: Colección oficial para pruebas de la API RESTful JSON (GA6-220501123-AA2-EV01)
+variables:
+  baseUrl: http://localhost:3000
+  token: ""
